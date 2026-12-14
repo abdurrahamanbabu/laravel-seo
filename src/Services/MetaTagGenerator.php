@@ -22,9 +22,15 @@ class MetaTagGenerator
             $tags[] = '<meta name="description" content="' . e($this->truncate($data->description, 320)) . '">';
         }
 
-        if (config('laravel-seo.output_keywords_meta') && ! empty($data->keywords)) {
-            $keywords = is_array($data->keywords) ? implode(', ', $data->keywords) : $data->keywords;
-            $tags[] = '<meta name="keywords" content="' . e($keywords) . '">';
+        if (config('laravel-seo.output_keywords_meta')) {
+            $keywords = array_filter(
+                array_merge([$data->focusKeyword], $data->keywords ?? []),
+                static fn ($keyword) => is_string($keyword) && $keyword !== ''
+            );
+
+            if ($keywords !== []) {
+                $tags[] = '<meta name="keywords" content="' . e(implode(', ', array_unique($keywords))) . '">';
+            }
         }
 
         $canonical = $this->buildCanonical($data);

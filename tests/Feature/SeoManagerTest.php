@@ -36,6 +36,17 @@ class SeoManagerTest extends TestCase
         $this->assertStringContainsString('Hello World', $html);
     }
 
+    public function test_can_render_focus_and_additional_keywords(): void
+    {
+        config(['laravel-seo.output_keywords_meta' => true]);
+
+        $html = (string) SEO::setKeyword('laravel')
+            ->setKeywords(['seo'])
+            ->render();
+
+        $this->assertStringContainsString('<meta name="keywords" content="laravel, seo">', $html);
+    }
+
     public function test_can_save_seo_for_model(): void
     {
         $post = Post::create(['title' => 'My Post']);

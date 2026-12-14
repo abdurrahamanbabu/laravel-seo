@@ -40,6 +40,29 @@ class MetaTagGeneratorTest extends TestCase
         $this->assertStringContainsString('A great meta description', $html);
     }
 
+    public function test_generates_keywords_meta_from_focus_and_additional_keywords_when_enabled(): void
+    {
+        config(['laravel-seo.output_keywords_meta' => true]);
+        $data = new SeoData(
+            focusKeyword: 'laravel',
+            keywords: ['seo', 'laravel']
+        );
+
+        $html = $this->generator->generate($data);
+
+        $this->assertStringContainsString('<meta name="keywords" content="laravel, seo">', $html);
+    }
+
+    public function test_does_not_generate_keywords_meta_when_disabled(): void
+    {
+        config(['laravel-seo.output_keywords_meta' => false]);
+        $data = new SeoData(focusKeyword: 'laravel', keywords: ['seo']);
+
+        $html = $this->generator->generate($data);
+
+        $this->assertStringNotContainsString('name="keywords"', $html);
+    }
+
     public function test_generates_robots_meta(): void
     {
         $data = new SeoData(robotsIndex: false, robotsFollow: true);

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare (strict_types = 1);
 
 namespace Abdurrahaman\LaravelSeo\Services;
 
@@ -29,7 +29,7 @@ class SeoManager implements Htmlable
     public function for(Model $model): self
     {
         $this->model = $model;
-        $seoMeta = $this->repository->findForModel($model);
+        $seoMeta     = $this->repository->findForModel($model);
 
         if ($seoMeta) {
             $this->current = SeoData::fromArray($seoMeta->toArray());
@@ -174,7 +174,7 @@ class SeoManager implements Htmlable
         return $defaults;
     }
 
-    public function title(?string $title = null): self|string
+    public function title(?string $title = null): self | string
     {
         if ($title !== null) {
             return $this->setTitle($title);
@@ -183,7 +183,7 @@ class SeoManager implements Htmlable
         return $this->metaTagGenerator->buildTitle($this->resolveData());
     }
 
-    public function description(?string $description = null): self|string|null
+    public function description(?string $description = null): self | string | null
     {
         if ($description !== null) {
             return $this->setDescription($description);
@@ -192,7 +192,7 @@ class SeoManager implements Htmlable
         return $this->resolveData()->description;
     }
 
-    public function keyword(?string $keyword = null): self|string|null
+    public function keyword(?string $keyword = null): self | string | null
     {
         if ($keyword !== null) {
             return $this->setKeyword($keyword);
@@ -201,7 +201,7 @@ class SeoManager implements Htmlable
         return $this->resolveData()->focusKeyword;
     }
 
-    public function canonical(?string $url = null): self|string
+    public function canonical(?string $url = null): self | string
     {
         if ($url !== null) {
             return $this->setCanonical($url);
@@ -210,7 +210,7 @@ class SeoManager implements Htmlable
         return $this->metaTagGenerator->buildCanonical($this->resolveData());
     }
 
-    public function image(?string $image = null): self|string|null
+    public function image(?string $image = null): self | string | null
     {
         if ($image !== null) {
             return $this->setImage($image);
@@ -222,8 +222,8 @@ class SeoManager implements Htmlable
     public function reset(): self
     {
         $this->current = null;
-        $this->model = null;
-        $this->extra = [];
+        $this->model   = null;
+        $this->extra   = [];
 
         return $this;
     }

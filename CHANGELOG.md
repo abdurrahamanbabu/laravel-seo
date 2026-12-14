@@ -97,3 +97,12 @@ php artisan seo:clear-cache
 - Polymorphic `seo_meta` + `HasSeo` trait
 - Admin form component (`<x-laravel-seo::form />`)
 - Facade, helpers, Artisan commands
+
+## [1.3.0] — Initial release
+
+Fixed keyword meta output so setKeyword() and setKeywords() values appear in the rendered <meta name="keywords"> tag.
+Enabled keyword meta output in the application config.
+Combined focus and additional keywords, removing duplicates.
+Preserved the package’s default opt-out setting; keyword output remains configurable.
+Added tests for enabled and disabled output.
+Changed: MetaTagGenerator.php and laravel-seo.php.
